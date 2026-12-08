@@ -2,7 +2,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/flowerinthenight/clockbound-ffi-go.svg)](https://pkg.go.dev/github.com/flowerinthenight/clockbound-ffi-go)
 
 > [!IMPORTANT]
-> This library targets ClockBound v3 (`main` / `3.0.0-rc.0`+) of [aws/clock-bound](https://github.com/aws/clock-bound), which uses SHM protocol v3 (`/var/run/clockbound/shm1`) and `/dev/vmclock0`.
+> The `v3` branch (default) targets ClockBound v3 (`main` / `3.0.0-rc.0`+) of [aws/clock-bound](https://github.com/aws/clock-bound), which uses SHM protocol v3 (`/var/run/clockbound/shm1`) and `/dev/vmclock0`. For the legacy ClockBound 2.0 client, see the `main` branch.
 
 ## clockbound-ffi-go
 
@@ -21,6 +21,7 @@ $ cd ../
 $ sudo cp clock-bound-ffi/include/clockbound.h /usr/include/
 $ sudo cp target/release/libclockbound.a /usr/lib/
 $ sudo cp target/release/libclockbound.so /usr/lib/
+$ sudo ldconfig
 ```
 
 Usage:
@@ -50,7 +51,7 @@ func main() {
 }
 ```
 
-Check out [example/main.go](./example/main.go) for a complete runnable example.
+Check out [example/main.go](./example/main.go) for a complete runnable example, and [startup-aws-asg.sh](./startup-aws-asg.sh) for an Amazon Linux 2023 cloud-init script that builds and starts the ClockBound 3.0 daemon and installs `libclockbound`.
 
 ## License
 
