@@ -12,11 +12,20 @@ import (
 )
 
 func main() {
-	client := clockbound.New()
+	client, err := clockbound.New()
+	if err != nil {
+		log.Fatalf("clockbound.New failed: %v", err)
+	}
+	defer func() {
+		if cerr := client.Close(); cerr != nil {
+			log.Println("Close failed:", cerr)
+		}
+	}()
 
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan error, 1)
 	ticker := time.NewTicker(time.Second * 3)
+	defer ticker.Stop()
 	first := make(chan struct{}, 1)
 	first <- struct{}{}
 
@@ -53,7 +62,4 @@ func main() {
 	}()
 
 	<-done
-
-	ticker.Stop()
-	client.Close()
 }
