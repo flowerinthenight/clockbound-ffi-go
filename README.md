@@ -2,7 +2,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/flowerinthenight/clockbound-ffi-go.svg)](https://pkg.go.dev/github.com/flowerinthenight/clockbound-ffi-go)
 
 > [!IMPORTANT]
-> The `v3` branch (default) targets ClockBound v3 (`main` / `3.0.0-rc.0`+) of [aws/clock-bound](https://github.com/aws/clock-bound), which uses SHM protocol v3 (`/var/run/clockbound/shm1`) and `/dev/vmclock0`. For the legacy ClockBound 2.0 client, see the `main` branch.
+> The `v3` branch (default) targets ClockBound v3 (`3.0.0`+) of [aws/clock-bound](https://github.com/aws/clock-bound), which uses SHM protocol v3 (`/var/run/clockbound/shm1`) and `/dev/vmclock0`. For the legacy ClockBound 2.0 client, see the `main` branch.
 
 ## clockbound-ffi-go
 
@@ -14,7 +14,7 @@ The [ClockBound 3.0 daemon](https://github.com/aws/clock-bound) must be running,
 
 ```sh
 # Rust toolchain required to build libclockbound from source:
-$ git clone https://github.com/aws/clock-bound
+$ git clone --branch 3.0.0 https://github.com/aws/clock-bound
 $ cd clock-bound/clock-bound-ffi/
 $ cargo build --release
 $ cd ../
